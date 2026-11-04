@@ -420,40 +420,32 @@ class Simulation {
             string name = "slot" + to_string(slot) + ".sv";
             string file_line;
 
-            vector<string*> data;
-
             ifstream load_file(name);
-
-            while(getline(load_file, file_line)){
-
-                string* word_array = new string[7];
-                for (int i = 0; i < 7; i++) {word_array[i] = "";}
-
-                Tools::split(file_line, word_array, 7);
-                data.push_back(word_array);
-
-            }
 
             universe.clear();
 
-            for (string* s : data){
+            string* word_array = new string[7];
 
-                string name = s[0];
-                double x  = stod(s[1]);
-                double y = stod(s[2]);
-                double dx = stod(s[3]);
-                double dy = stod(s[4]);
-                double mass = stod(s[5]);
-                double radius = stod(s[6]);
+            while(getline(load_file, file_line)){
+
+                for (int i = 0; i < 7; i++) {word_array[i] = "";}
+
+                Tools::split(file_line, word_array, 7);
+
+                string name = word_array[0];
+                double x  = stod(word_array[1]);
+                double y = stod(word_array[2]);
+                double dx = stod(word_array[3]);
+                double dy = stod(word_array[4]);
+                double mass = stod(word_array[5]);
+                double radius = stod(word_array[6]);
 
                 Body* b = new Body(name, x, y, dx, dy, mass, radius);
 
                 universe.push_back(b);
 
-            }
+                // delete word_array;
 
-            for (string* s : data){
-                delete s;
             }
 
             load_file.close();
