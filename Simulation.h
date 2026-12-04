@@ -444,9 +444,9 @@ class Simulation {
 
                 universe.push_back(b);
 
-                // delete word_array;
-
             }
+
+            delete[] word_array;
 
             load_file.close();
 
@@ -585,7 +585,7 @@ class Simulation {
                 delete traj;
                 return str_traj;
 
-            } else if (attribute == "trajx" || attribute == "xtraj"){
+            } else if (attribute == "trajx" || attribute == "xtraj" || attribute == "dx"){
 
                 double* traj = new double[2];
                 obj->getTrajectory(traj);
@@ -593,7 +593,7 @@ class Simulation {
                 delete traj;
                 return str_traj_x;
 
-            } else if (attribute == "trajy" || attribute == "ytraj"){
+            } else if (attribute == "trajy" || attribute == "ytraj" || attribute == "dy"){
 
                 double* traj = new double[2];
                 obj->getTrajectory(traj);
