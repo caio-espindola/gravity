@@ -25,6 +25,7 @@ namespace Tools{
     double KMtoM(double kms);
     void split(string origin, string* target);
     void clearScreen();
+    long parseTime(string s);
 
     /* Receives two vectors and return their sum
        @param v1 A cartesian vector
@@ -281,5 +282,27 @@ namespace Tools{
 
         cout << "\033[2J\033[1;1H";
 
+    }
+
+    /* Converts a string that ends in "y", "m", "d" or "h" into minutes
+    */
+    long parseTime(string s){
+
+        long val;
+
+        val = stol(s);
+        string modifier = string() + s.at(s.length() - 1);
+
+        if (modifier == "y"){
+            val *= 525680;
+        } else if (modifier == "m"){
+            val *= 43806;
+        } else if (modifier == "d"){
+            val *= 1440;
+        } else if (modifier == "h"){
+            val *= 60;
+        }
+
+        return val;
     }
 }
