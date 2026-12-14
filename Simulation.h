@@ -38,7 +38,7 @@ class Simulation {
 
             try {
 
-                value = stol(val);
+                value = Tools::parseTime(val);
 
             } catch (invalid_argument){
 
@@ -74,6 +74,21 @@ class Simulation {
            @throws Returns "Invalid argument:" and the offending parameter
         */
         string configLog(string mode, string name){
+
+            if (mode == "rate"){
+
+                if (name == "get"){
+                    return getLogRate();
+                }
+
+                try {
+
+                    return logRate(Tools::parseTime(name));
+
+                } catch (invalid_argument){
+                    return "Invalid argument: " + name;
+                }
+            }
 
             if (mode == "toggle"){
 
@@ -241,6 +256,7 @@ class Simulation {
         streambuf* originalclog;
         bool logging = true;
         bool verbose = false;
+        long log_rate = 1;
 
         // Universe:
 
@@ -464,6 +480,10 @@ class Simulation {
                 return;
             }
 
+            if (sim_time % log_rate != 0){
+                return;
+            }
+
             double* coords = new double[2];
             double* traj = new double[2];
 
@@ -541,6 +561,26 @@ class Simulation {
             logstream = new ofstream(name);
             clog.rdbuf(logstream->rdbuf());
             return "Logs redirected to file " + name;
+        }
+
+        /* Sets the rate at which the log is updated
+           @param val The new rate in minutes
+           @return The result of the operation
+        */
+        string logRate(long val){
+
+            if (val < 1){
+                return "Error: log rate cannot be less than 1";
+            }
+
+            this->log_rate = val;
+
+            return "Log rate set to " + val;
+
+        }
+
+        string getLogRate(){
+            return "Current log rate: " + log_rate;
         }
 
         // Get:
