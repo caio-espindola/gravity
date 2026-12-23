@@ -12,14 +12,6 @@ using namespace std;
 
 namespace Tools{
 
-    void vectorSum(double v1[], double v2[], double* sum);
-    void vectorSub(double v1[], double v2[], double* sub);
-    double getModulus(double vec[]);
-    double getArgument(double vec[]);
-    void toCartesian(double polar[], double* cartesian);
-    void toPolar(double cartesian[], double* polar);
-    string coordsToString(double coords[]);
-    void absoluteVector(double coords[], double rel_vector[], double* abs_vec);
     double calcAcceleration(double mass, double dist);
     double TONtoKG(double tons);
     double KMtoM(double kms);
@@ -27,7 +19,8 @@ namespace Tools{
     void clearScreen();
     long parseTime(string s);
 
-    /* Receives two vectors and return their sum
+    /* <DEPRECATED>
+       Receives two vectors and return their sum
        @param v1 A cartesian vector
        @param v2 A cartesian vector
        @returns sum - A pointer to an array of double to receive the sum of the two vectors
@@ -49,7 +42,8 @@ namespace Tools{
 
     }
 
-    /* Receives two vectors and returns their difference
+    /* <DEPRECATED>
+       Receives two vectors and returns their difference
        @param v1 A cartesian vector
        @param v2 A cartesian vector
        @return sub - A pointer to an array of double to receive the difference of the two vectors
@@ -71,7 +65,8 @@ namespace Tools{
 
     }
 
-    /* Receives a vector and returns its modulus / hipothenuse
+    /* <DEPRECATED>
+       Receives a vector and returns its modulus / hipothenuse
        @param vec A cartesian vector
        @return The vector's distance to the origin
        @throws invalid_argument("double vec[]") if the input parameter is null
@@ -86,7 +81,8 @@ namespace Tools{
         return sqrt(squares_sum);
     }
 
-    /* Receives a vector and returns its argument / angle in radians
+    /* <DEPRECATED>
+       Receives a vector and returns its argument / angle in radians
        @param vec A cartesian vector
        @return The vector's angle relative to the x-axis
        @throws invalid_argument("double vec[]") if the input parameter is null
@@ -124,7 +120,8 @@ namespace Tools{
         return atan(y/x); // 1st quadrant
     }
 
-    /* Receives a polar vector and returns its cartesian equivalent
+    /* <DEPRECATED>
+       Receives a polar vector and returns its cartesian equivalent
        @param polar A (rho, theta) polar vector
        @returns cartesian - A (x, y) cartesian vector
        @throws invalid_argument("double polar[]") If the input parameter is null
@@ -149,7 +146,8 @@ namespace Tools{
 
     }
 
-    /* Receives a cartesian vector and returns its polar equivalent
+    /* <DEPRECATED>
+       Receives a cartesian vector and returns its polar equivalent
        @param cartesian An (x, y) cartesian vector
        @returns polar - An (rho, theta) polar vector
        @throws invalid_argument("double cartesian[]") if the input parameter is null
@@ -171,7 +169,8 @@ namespace Tools{
 
     }
 
-    /* Returns a vector as a formatted string for use in CSV files
+    /* <DEPRECATED>
+       Returns a vector as a formatted string for use in CSV files
        @param coords A cartesian vector
        @returns A semicolon-separated string
        @throws invalid_argument("double coords[]") if the input parameter is null
@@ -186,7 +185,8 @@ namespace Tools{
         return line;
     }
 
-    /* Receives a vector originating in a point and returns an equivalent vector originating in (0, 0)
+    /* <DEPRECATED>
+       Receives a vector originating in a point and returns an equivalent vector originating in (0, 0)
        @param coords A set of cartesian coordinates
        @param rel_vector A cartesian vector
        @returns abs_vec - A cartesian vector

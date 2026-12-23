@@ -5,15 +5,14 @@
 #include <cstdint>
 #include <vector>
 #include "Tools.h"
+#include "Vector.hpp"
 
 class Point {
     public:
         
         Point(string name, double x, double y, double trajectory_abs_x, double trajectory_abs_y){
-            coords[0] = x;
-            coords[1] = y;
-            trajectory_abs[0] = trajectory_abs_x;
-            trajectory_abs[1] = trajectory_abs_y;
+            coords = Vector(x, y);
+            trajectory_abs = Vector(trajectory_abs_x, trajectory_abs_y);
             this->name = name;
         }
 
@@ -36,115 +35,90 @@ class Point {
         }
 
         void updatePosition(){ // Alters the point's position based on its current trajectory
-            double* coords = new double[2];
-            double* trajectory = new double[2];
-            double* new_coords = new double[2];
 
-            this->getTrajectory(trajectory);
-            this->getCoords(coords);
+            Vector v1 = this->getTrajectory();
+            Vector v2 = this->getCoords();
 
-            Tools::vectorSum(coords, trajectory, new_coords);
+            Vector new_coords = v1 + v2;
 
             this->setCoords(new_coords);
 
-            delete coords, trajectory, new_coords;
         }
 
-        void applyTrajectory(double* vector){ // Receives a vector and updates this point's absolute trajectory as the sum of the previous trajectory and the new parameter
-            
-            double* new_trajectory = new double[2];
-            double* trajectory = new double[2];
+        void applyTrajectory(Vector v2){ // Receives a vector and updates this point's absolute trajectory as the sum of the previous trajectory and the new parameter
 
-            this->getTrajectory(trajectory);
+            Vector v1 = this->getTrajectory();
+            Vector sum = v1 + v2;
 
-            Tools::vectorSum(trajectory, vector, new_trajectory);
-
-            this->setTrajectory(new_trajectory);
-
-            delete new_trajectory, trajectory;
+            this->setTrajectory(sum);
 
         }
 
         double getSpeed(){ // Returns the absolute speed of the point in kilometers per minute
-            return Tools::getModulus(this->trajectory_abs);
+            return trajectory_abs.modulus();
         }
 
         double getSpeed(Point* p){ // Receives a second point and returns this point's speed relative to it
-            double* rel_trajectory = new double[2];
-            double* this_trajectory = new double[2];
-            double* point_trajectory = new double[2];
 
-            this->getTrajectory(this_trajectory);
-            p->getTrajectory(point_trajectory);
-            
-            Tools::vectorSub(this_trajectory, point_trajectory, rel_trajectory);
-            double speed = Tools::getModulus(rel_trajectory);
+            Vector v1 = this->getTrajectory();
+            Vector v2 = p->getTrajectory();
 
-            delete rel_trajectory, this_trajectory, point_trajectory;
-
-            return speed;
+            Vector rel = v1 - v2;
+            return rel.modulus();
         }
 
-        void getTrajectory(double* trajectory){ // Returns the current absolute trajectory
+        Vector getTrajectory(){ // Returns the current absolute trajectory
 
-            trajectory[0] = this->trajectory_abs[0];
-            trajectory[1] = this->trajectory_abs[1];
+            return this->trajectory_abs;
 
         }
         
-        void getCoords(double* coordinates){
+        Vector getCoords(){
 
-            coordinates[0] = this->coords[0];
-            coordinates[1] = this->coords[1];
+            return this->coords;
 
         }
 
         void setCoords(double x, double y){
-            this->coords[0] = x;
-            this->coords[1] = y;
+            this->coords.x = x;
+            this->coords.y = y;
         }
 
-        void setCoords(double coordinates[]){
+        void setCoords(Vector coordinates){
 
-            this->coords[0] = coordinates[0];
-            this->coords[1] = coordinates[1];
+            this->coords.x = coordinates.x;
+            this->coords.y = coordinates.y;
 
         }
 
         void setTrajectory(double dx, double dy){
 
-            this->trajectory_abs[0] = dx;
-            this->trajectory_abs[1] = dy;
+            this->trajectory_abs.x = dx;
+            this->trajectory_abs.y = dy;
 
         }
 
-        void setTrajectory(double traj[]){
+        void setTrajectory(Vector traj){
 
-            this->trajectory_abs[0] = traj[0];
-            this->trajectory_abs[1] = traj[1];
+            this->trajectory_abs.x = traj.x;
+            this->trajectory_abs.y = traj.y;
 
         }
 
         double getDistance(Point* p){
 
-            double* rel_vector = new double[2];
-            double* this_coords = new double[2];
-            double* point_coords = new double[2];
+            Vector v1 = this->getCoords();
+            Vector v2 = p->getCoords();
 
-            this->getCoords(this_coords);
-            p->getCoords(point_coords);
+            Vector rel = v1 - v2;
 
-            Tools::vectorSub(this_coords, point_coords, rel_vector);
-            double distance = Tools::getModulus(rel_vector);
+            return rel.modulus();
 
-            delete rel_vector, this_coords, point_coords;
-
-            return distance;
         }
 
     private:
         
-        double coords[2];
-        double trajectory_abs[2];
+        Vector coords;
+        Vector trajectory_abs;
         string name;
 };

@@ -39,27 +39,19 @@ class Body: public Point {
             if (this == b){
                 return;
             }
-
-            double* rel_vector = new double[2];
-            double* body_coords = new double[2];
-            double* this_coords = new double[2];
-            double* cartesians = new double[2];
             
-            b->getCoords(body_coords);
-            this->getCoords(this_coords);
+            Vector body_coords = b->getCoords();
+            Vector this_coords = this->getCoords();
 
-            Tools::vectorSub(this_coords, body_coords, rel_vector);
+            Vector rel_vector = this_coords - body_coords;
 
-            double acceleration = Tools::calcAcceleration(this->getMass(), Tools::getModulus(rel_vector));
-            double argument = Tools::getArgument(rel_vector);
+            double acceleration = Tools::calcAcceleration(this->getMass(), rel_vector.modulus());
+            double argument = rel_vector.argument();
 
-            double polars[2] = {acceleration, argument};
-
-            Tools::toCartesian(polars, cartesians);
+            Vector polars(acceleration, argument, true);
+            Vector cartesians = polars.toCartesian();
 
             b->applyTrajectory(cartesians);
-
-            delete rel_vector, body_coords, this_coords, cartesians;
 
         }
 
@@ -98,14 +90,10 @@ class Body: public Point {
         void inverse(){
             this->mass = (this->mass) * (-1);
 
-            double* traj = new double[2];
+            Vector inv = Vector() - this->getTrajectory();
 
-            this->getTrajectory(traj);
-            double dx = traj[0] * -1;
-            double dy = traj[1] * -1;
-            this->setTrajectory(dx, dy);
+            this->setTrajectory(inv);
 
-            delete traj;
         }
 
     private:

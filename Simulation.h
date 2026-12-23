@@ -407,19 +407,19 @@ class Simulation {
 
             ofstream save_file(name);
 
-            double* coords = new double[2];
-            double* traj = new double[2];
+            Vector coords;
+            Vector traj;
 
             for (Body* o : universe){
 
-                o->getCoords(coords);
-                o->getTrajectory(traj);
+                coords = o->getCoords();
+                traj = o->getTrajectory();
 
                 save_file << o->getName()
-                << " " << to_string(coords[0])
-                << " " << to_string(coords[1])
-                << " " << to_string(traj[0])
-                << " " << to_string(traj[1])
+                << " " << to_string(coords.x)
+                << " " << to_string(coords.y)
+                << " " << to_string(traj.x)
+                << " " << to_string(traj.y)
                 << " " << to_string(o->getMass())
                 << " " << to_string(o->getRadius())
                 << "\n";
@@ -484,8 +484,8 @@ class Simulation {
                 return;
             }
 
-            double* coords = new double[2];
-            double* traj = new double[2];
+            Vector coords;
+            Vector traj;
 
             if (!verbose){
 
@@ -493,10 +493,10 @@ class Simulation {
 
                 for (Body* obj : universe){
 
-                    obj->getCoords(coords);
+                    coords = obj->getCoords();
 
                     string name = obj->getName();
-                    string str_coords = Tools::coordsToString(coords);
+                    string str_coords = coords.toString();
 
                     clog << name << ";" << str_coords << ";";
                 }
@@ -510,20 +510,18 @@ class Simulation {
 
                 for (Body* obj : universe){
 
-                    obj->getCoords(coords);
-                    obj->getTrajectory(traj);
+                    coords = obj->getCoords();
+                    traj = obj->getTrajectory();
 
                     string name = obj->getName();
-                    string str_coords = Tools::coordsToString(coords);
-                    string str_traj = Tools::coordsToString(traj);
+                    string str_coords = coords.toString();
+                    string str_traj = traj.toString();
 
                     clog << name << ";" << str_coords << ";" << str_traj << ";";
                 }
 
                 clog << "\n";
             }
-
-            delete coords, traj;
         }
 
         /* Toggles logging of objects
@@ -595,50 +593,38 @@ class Simulation {
 
             if (attribute == "coords" || attribute == "coordinates" || attribute == "pos" || attribute == "position"){
 
-                double* coords = new double[2];
-                obj->getCoords(coords);
-                string str_coords = Tools::coordsToString(coords);
-                delete coords;
+                Vector coords = obj->getCoords();
+                string str_coords = coords.toString();
                 return str_coords;
 
             } else if (attribute == "x"){
 
-                double* coords = new double[2];
-                obj->getCoords(coords);
-                string str_x = to_string(coords[0]);
-                delete coords;
+                Vector coords = obj->getCoords();
+                string str_x = to_string(coords.x);
                 return str_x;
 
             } else if (attribute == "y"){
 
-                double* coords = new double[2];
-                obj->getCoords(coords);
-                string str_y = to_string(coords[1]);
-                delete coords;
+                Vector coords = obj->getCoords();
+                string str_y = to_string(coords.y);
                 return str_y;
 
             } else if (attribute == "trajectory" || attribute == "traj"){
 
-                double* traj = new double[2];
-                obj->getTrajectory(traj);
-                string str_traj = Tools::coordsToString(traj);
-                delete traj;
+                Vector traj = obj->getTrajectory();
+                string str_traj = traj.toString();
                 return str_traj;
 
             } else if (attribute == "trajx" || attribute == "xtraj" || attribute == "dx"){
 
-                double* traj = new double[2];
-                obj->getTrajectory(traj);
-                string str_traj_x = to_string(traj[0]);
-                delete traj;
+                Vector traj = obj->getTrajectory();
+                string str_traj_x = to_string(traj.x);
                 return str_traj_x;
 
             } else if (attribute == "trajy" || attribute == "ytraj" || attribute == "dy"){
 
-                double* traj = new double[2];
-                obj->getTrajectory(traj);
-                string str_traj_y = to_string(traj[1]);
-                delete traj;
+                Vector traj = obj->getTrajectory();
+                string str_traj_y = to_string(traj.y);
                 return str_traj_y;
 
             } else if (attribute == "speed" || attribute == "velocity" || attribute == "vel"){
@@ -710,11 +696,10 @@ class Simulation {
 
             if (attribute == "coords" || attribute == "coordinates" || attribute == "pos" || attribute == "position"){
 
-                double* coords = new double[2];
                 double x, y;
                 string str_x, str_y;
-                obj->getCoords(coords);
-                cout << "Current " + obj->getName() + " coordinates: " + Tools::coordsToString(coords) << "\n";
+                Vector coords = obj->getCoords();
+                cout << "Current " + obj->getName() + " coordinates: " + coords.toString() << "\n";
 
                 cout << "New X value: ";
                 getline(cin, str_x);
@@ -729,59 +714,50 @@ class Simulation {
 
                 obj->setCoords(x, y);
                 
-                delete coords;
-
                 return "Coordinates set";
 
             } else if (attribute == "x"){
 
-                double* coords = new double[2];
                 double x, y;
                 string str_x;
-                obj->getCoords(coords);
-                cout << "Current " + obj->getName() + " coordinates: " + Tools::coordsToString(coords) << "\n";
+                Vector coords = obj->getCoords();
+                cout << "Current " + obj->getName() + " coordinates: " + coords.toString() << "\n";
 
                 cout << "New X value: ";
                 getline(cin, str_x);
                 cout << "\n";
 
                 x = stod(str_x);
-                y = coords[1];
+                y = coords.y;
 
                 obj->setCoords(x, y);
-
-                delete coords;
 
                 return "Coordinates set";
 
             } else if (attribute == "y"){
 
-                double* coords = new double[2];
                 double x, y;
                 string str_y;
-                obj->getCoords(coords);
-                cout << "Current " + obj->getName() + " coordinates: " + Tools::coordsToString(coords) << "\n";
+                Vector coords = obj->getCoords();
+                cout << "Current " + obj->getName() + " coordinates: " + coords.toString() << "\n";
 
                 cout << "New Y value: ";
                 getline(cin, str_y);
                 cout << "\n";
 
-                x = coords[0];
+                x = coords.x;
                 y = stod(str_y);
 
                 obj->setCoords(x, y);
-
-                delete coords;
 
                 return "Coordinates set";
 
             } else if (attribute == "trajectory" || attribute == "traj"){
 
-                double* traj = new double[2];
-                double new_traj[2];
+                double dx, dy;
                 string str_x, str_y;
-                obj->getTrajectory(traj);
-                cout << "Current " + obj->getName() + " trajectory: " + Tools::coordsToString(traj) << "\n";
+                Vector traj = obj->getTrajectory();
+                cout << "Current " + obj->getName() + " trajectory: " + traj.toString() << "\n";
 
                 cout << "New dX value: ";
                 getline(cin, str_x);
@@ -790,55 +766,47 @@ class Simulation {
                 cout << "New dY value: ";
                 getline(cin, str_y);
                 cout << "\n";
-
-                new_traj[0] = stod(str_x);
-                new_traj[1] = stod(str_y);
-
-                obj->setTrajectory(new_traj);
                 
-                delete traj;
+                dx = stod(str_x);
+                dy = stod(str_y);;
 
+                obj->setTrajectory(dx, dy);
+                
                 return "Trajectory set";
 
             } else if (attribute == "trajx" || attribute == "xtraj"){
 
-                double* traj = new double[2];
-                double new_traj[2];
+                double dx, dy;
                 string str_x;
-                obj->getTrajectory(traj);
-                cout << "Current " + obj->getName() + " trajectory: " + Tools::coordsToString(traj) << "\n";
+                Vector traj = obj->getTrajectory();
+                cout << "Current " + obj->getName() + " trajectory: " + traj.toString() << "\n";
 
                 cout << "New dX value: ";
                 getline(cin, str_x);
                 cout << "\n";
 
-                new_traj[0] = stod(str_x);
-                new_traj[1] = traj[1];
+                dx = stod(str_x);
+                dy = traj.y;
 
-                obj->setTrajectory(new_traj);
-
-                delete traj;
+                obj->setTrajectory(dx, dy);
 
                 return "Trajectory set";
 
             } else if (attribute == "trajy" || attribute == "ytraj"){
 
-                double* traj = new double[2];
-                double new_traj[2];
+                double dx, dy;
                 string str_y;
-                obj->getTrajectory(traj);
-                cout << "Current " + obj->getName() + " trajectory: " + Tools::coordsToString(traj) << "\n";
+                Vector traj = obj->getTrajectory();
+                cout << "Current " + obj->getName() + " trajectory: " + traj.toString() << "\n";
 
                 cout << "New dY value: ";
                 getline(cin, str_y);
                 cout << "\n";
 
-                new_traj[0] = traj[0];
-                new_traj[1] = stod(str_y);
+                dx = traj.x;
+                dy = stod(str_y);
 
-                obj->setTrajectory(new_traj);
-
-                delete traj;
+                obj->setTrajectory(dx, dy);
 
                 return "Trajectory set";
 
