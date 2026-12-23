@@ -78,8 +78,8 @@ neptune 0 4540670000 -322.2 0 1.0241E+23 24622
         for (int i = 0; i < 525680; i++){ //525680
 
             if (omp_get_thread_num() == 0){
-                p_sun->getCoords(coords);
-                p_sun->getTrajectory(trajectory);
+                p_sun->getCoords();
+                p_sun->getTrajectory();
 
                 file << Tools::coordsToString(coords);
             }

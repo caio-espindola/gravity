@@ -393,7 +393,6 @@ class Simulation {
 
             clock_t end = clock();
             clock_t duration = end - start;
-            duration = (float) duration / CLOCKS_PER_SEC;
 
             cout << "delta-t: " << to_string(duration) << "\n";
 
