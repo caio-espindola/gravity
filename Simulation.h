@@ -7,6 +7,7 @@
 #include <string>
 #include <fstream>
 #include <omp.h>
+#include <chrono>
 
 #include "Planet.h"
 #include "Body.h"
@@ -37,7 +38,7 @@ class Simulation {
 
             try {
 
-                value = stol(val);
+                value = Tools::parseTime(val);
 
             } catch (invalid_argument){
 
@@ -73,6 +74,21 @@ class Simulation {
            @throws Returns "Invalid argument:" and the offending parameter
         */
         string configLog(string mode, string name){
+
+            if (mode == "rate"){
+
+                if (name == "get"){
+                    return getLogRate();
+                }
+
+                try {
+
+                    return logRate(Tools::parseTime(name));
+
+                } catch (invalid_argument){
+                    return "Invalid argument: " + name;
+                }
+            }
 
             if (mode == "toggle"){
 
@@ -240,6 +256,7 @@ class Simulation {
         streambuf* originalclog;
         bool logging = true;
         bool verbose = false;
+        long log_rate = 1;
 
         // Universe:
 
@@ -318,6 +335,8 @@ class Simulation {
                 return start_time + abs(time);
             }
 
+            clock_t start = clock();
+
             if (time >= 0){
 
 #               pragma omp parallel num_threads(n)
@@ -372,6 +391,12 @@ class Simulation {
 
             }
 
+            clock_t end = clock();
+            clock_t duration = end - start;
+            duration = (float) duration / CLOCKS_PER_SEC;
+
+            cout << "delta-t: " << to_string(duration) << "\n";
+
             return sim_time;
 
         }
@@ -411,37 +436,33 @@ class Simulation {
             string name = "slot" + to_string(slot) + ".sv";
             string file_line;
 
-            string word_array[7];
-            for (int i = 0; i < 7; i++) {word_array[i] = "";}
-
-            vector<string*> data;
-
             ifstream load_file(name);
-
-            while(getline(load_file, file_line)){
-
-                Tools::split(file_line, word_array, 7);
-                data.push_back(word_array);
-
-            }
 
             universe.clear();
 
-            for (string* s : data){
+            string* word_array = new string[7];
 
-                string name = s[0];
-                double x  = stod(s[1]);
-                double y = stod(s[2]);
-                double dx = stod(s[3]);
-                double dy = stod(s[4]);
-                double mass = stod(s[5]);
-                double radius = stod(s[6]);
+            while(getline(load_file, file_line)){
+
+                for (int i = 0; i < 7; i++) {word_array[i] = "";}
+
+                Tools::split(file_line, word_array, 7);
+
+                string name = word_array[0];
+                double x  = stod(word_array[1]);
+                double y = stod(word_array[2]);
+                double dx = stod(word_array[3]);
+                double dy = stod(word_array[4]);
+                double mass = stod(word_array[5]);
+                double radius = stod(word_array[6]);
 
                 Body* b = new Body(name, x, y, dx, dy, mass, radius);
 
                 universe.push_back(b);
 
             }
+
+            delete[] word_array;
 
             load_file.close();
 
@@ -456,6 +477,10 @@ class Simulation {
         void log(){
 
             if (!logging){
+                return;
+            }
+
+            if (sim_time % log_rate != 0){
                 return;
             }
 
@@ -538,6 +563,26 @@ class Simulation {
             return "Logs redirected to file " + name;
         }
 
+        /* Sets the rate at which the log is updated
+           @param val The new rate in minutes
+           @return The result of the operation
+        */
+        string logRate(long val){
+
+            if (val < 1){
+                return "Error: log rate cannot be less than 1";
+            }
+
+            this->log_rate = val;
+
+            return "Log rate set to " + val;
+
+        }
+
+        string getLogRate(){
+            return "Current log rate: " + log_rate;
+        }
+
         // Get:
 
         /* Inspects an object for one of its fields
@@ -580,7 +625,7 @@ class Simulation {
                 delete traj;
                 return str_traj;
 
-            } else if (attribute == "trajx" || attribute == "xtraj"){
+            } else if (attribute == "trajx" || attribute == "xtraj" || attribute == "dx"){
 
                 double* traj = new double[2];
                 obj->getTrajectory(traj);
@@ -588,7 +633,7 @@ class Simulation {
                 delete traj;
                 return str_traj_x;
 
-            } else if (attribute == "trajy" || attribute == "ytraj"){
+            } else if (attribute == "trajy" || attribute == "ytraj" || attribute == "dy"){
 
                 double* traj = new double[2];
                 obj->getTrajectory(traj);

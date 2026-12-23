@@ -31,6 +31,19 @@ int main(){
 }
 
 void quickTest(){
+
+    /*
+sun 0 0 0 0 1.989E+27 695700
+mercury -69816900 0 0 -2331.6 3.301E+20 2439.7
+venus 0 -109200000 2087.4 0 4.8673E+21 6051.8
+earth 152.1E+6 0 0 1757.4 5.972E+21 6371
+moon 152505500 0 0 1815.36 8.099E+19 1737.4
+mars 0 249232432 -1318.2 0 6.418E+20 3389.5
+jupiter -816200000 0 0 -746.4 1.89813E+24 71488
+saturn 0 -1514500000 548.4 0 5.68319E+23 60268
+uranus 3006224700 0 0 389.4 8.681E+22 25362
+neptune 0 4540670000 -322.2 0 1.0241E+23 24622
+    */
    
     Planet* p_sun = new Planet("sun", 0, 0, 0, 0, Data::SOLARMASS, 695700);
     Planet* p_earth = new Planet("earth", Data::APHELION, 0, 0, 1757.4, Data::EARTHMASS, 6371);
